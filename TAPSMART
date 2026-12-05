@@ -211,17 +211,17 @@
     const clients = {
         "001": {
             vip: true, // Gawing false kung standard card lang (mawawala ang VIP badge)
-            name: "Atty. Juan Dela Cruz",
-            role: "Attorney-at-Law",
+            name: "RESTY BOY D. BACOLOD",
+            role: "FOUNDER & CEO",
             company: "Dela Cruz Law Office",
-            photo: "FB_IMG_1796480025.jpg", // Palitan ng eksaktong filename ng picture mo
-            phone: "+639171234567",
-            email: "atty.juan@tapsmartph.com",
+            photo: "l;'op[0=.jpg", // Palitan ng eksaktong filename ng picture mo
+            phone: "+639167406079",
+            email: "tapsmart.ph.nfc@gmail.com",
             maps: "https://google.com",
             whatsapp: "https://wa.me",
             messenger: "https://m.me",
             viber: "viber://chat?number=%2B639171234567",
-            facebook: "https://facebook.com",
+            facebook: "https://www.facebook.com/share/19s8F8SZs3/",
             instagram: "https://instagram.com",
             tiktok: "https://tiktok.com",
             youtube: "https://youtube.com",
