@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TapSmart.Ph| VIP Digital Card</title>
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --card-bg: #111111;
+            --gold-main: #d4af37;
+            --gold-light: #f9e29c;
+            --gold-dark: #aa7c11;
+            --text-main: #ffffff;
+            --text-muted: #b3b3b3;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+        body {
+            background: radial-gradient(circle at top, #241c08 0%, #050505 70%);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .card-container {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            background: linear-gradient(145deg, #161616, #0a0a0a);
+            border-radius: 24px;
+            padding: 35px 20px 28px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.9), 0 0 25px rgba(212, 175, 55, 0.25);
+            text-align: center;
+            animation: slideUp 0.7s ease-out;
+            border: 1.5px solid rgba(212, 175, 55, 0.55);
+            overflow: hidden;
+        }
+
+        /* Subtle Gold Shimmer Top Accent */
+        .card-container::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold-main), var(--gold-dark));
+        }
+
+        /* VIP BADGE SA KANANG ITAAS */
+        .vip-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-main), var(--gold-dark));
+            color: #000000;
+            font-weight: 800;
+            font-size: 0.72rem;
+            letter-spacing: 1.5px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.45);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            text-transform: uppercase;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3.5px solid var(--gold-main);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.45);
+            animation: float 4s ease-in-out infinite;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 1.55rem;
+            margin-bottom: 5px;
+            background: linear-gradient(90deg, #ffffff, var(--gold-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .role { color: var(--gold-main); font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; letter-spacing: 0.5px; }
+        .company { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 22px; }
+
+        .primary-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .btn-main {
+            padding: 13px;
+            border-radius: 12px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-main));
+            color: #050505;
+            grid-column: span 2;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.35);
+        }
+
+        .btn-call, .btn-sms {
+            background: rgba(212, 175, 55, 0.12);
+            color: var(--gold-light);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+        }
+
+        .btn-main:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.45);
+        }
+
+        /* LOGO-ONLY GRID STYLE */
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            justify-items: center;
+            padding: 5px 10px;
+        }
+
+        .logo-btn {
+            width: 64px;
+            height: 64px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.8rem;
+            color: #ffffff;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.6);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+        }
+
+        .logo-btn:hover {
+            transform: translateY(-4px) scale(1.08);
+            box-shadow: 0 10px 22px rgba(212, 175, 55, 0.45);
+        }
+
+        .footer {
+            margin-top: 28px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        .footer strong {
+            color: var(--gold-main);
+        }
+    </style>
+</head>
+<body>
+
+<div class="card-container" id="card">
+    <div class="vip-badge" id="vipBadge"><i class="fas fa-crown"></i> VIP</div>
+    <img src="" alt="Profile" class="profile-pic" id="pic">
+    <h1 id="name">Loading...</h1>
+    <div class="role" id="role"></div>
+    <div class="company" id="company"></div>
+
+    <div class="primary-actions">
+        <button class="btn-main btn-save" onclick="saveContact()"><i class="fas fa-user-plus"></i> Save Contact</button>
+        <a href="#" class="btn-main btn-call" id="callBtn"><i class="fas fa-phone"></i> Call</a>
+        <a href="#" class="btn-main btn-sms" id="smsBtn"><i class="fas fa-comment-sms"></i> Message</a>
+    </div>
+
+    <div class="social-grid" id="socialLinks"></div>
+
+    <div class="footer">Powered by <strong>TapSmart PH</strong></div>
+</div>
+
+<script>
+    // =========================================================================
+    // DITO KA MAG-E-EDIT AT MAGDADAGDAG NG CLIENTS (001, 002, 003...)
+    // Kung ayaw ng logo, gawing "" (blanko) ang value at kusa itong mawawala!
+    // =========================================================================
+    const clients = {
+        "001": {
+            vip: true, // Gawing false kung standard card lang (mawawala ang VIP badge)
+            name: "Atty. Juan Dela Cruz",
+            role: "Attorney-at-Law",
+            company: "Dela Cruz Law Office",
+            photo: "FB_IMG_1796480025.jpg", // Palitan ng eksaktong filename ng picture mo
+            phone: "+639171234567",
+            email: "atty.juan@tapsmartph.com",
+            maps: "https://google.com",
+            whatsapp: "https://wa.me",
+            messenger: "https://m.me",
+            viber: "viber://chat?number=%2B639171234567",
+            facebook: "https://facebook.com",
+            instagram: "https://instagram.com",
+            tiktok: "https://tiktok.com",
+            youtube: "https://youtube.com",
+            tripadvisor: "",
+            googlereviews: "https://g.page"
+        },
+        "002": {
+            vip: false,
+            name: "Maria Clara",
+            role: "Real Estate Broker",
+            company: "Prime Properties",
+            photo: "002.jpg",
+            phone: "+639187654321",
+            email: "maria@prime.ph",
+            maps: "",
+            whatsapp: "https://wa.me",
+            messenger: "https://m.me",
+            viber: "",
+            facebook: "https://facebook.com",
+            instagram: "",
+            tiktok: "https://tiktok.com",
+            youtube: "",
+            tripadvisor: "",
+            googlereviews: ""
+        }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const clientId = params.get("id") || "001";
+    const data = clients[clientId] || clients["001"];
+
+    document.getElementById("vipBadge").style.display = data.vip ? "flex" : "none";
+    document.getElementById("pic").src = data.photo;
+    document.getElementById("name").innerText = data.name;
+    document.getElementById("role").innerText = data.role;
+    document.getElementById("company").innerText = data.company;
+    document.getElementById("callBtn").href = `tel:${data.phone}`;
+    document.getElementById("smsBtn").href = `sms:${data.phone}`;
+
+    const platforms = [
+        { key: "maps", title: "Office Location", icon: "fas fa-map-marker-alt", bg: "#10B981" },
+        { key: "whatsapp", title: "WhatsApp", icon: "fab fa-whatsapp", bg: "#25D366" },
+        { key: "messenger", title: "Messenger", icon: "fab fa-facebook-messenger", bg: "#00B2FF" },
+        { key: "viber", title: "Viber", icon: "fab fa-viber", bg: "#7360f2" },
+        { key: "facebook", title: "Facebook", icon: "fab fa-facebook-f", bg: "#1877F2" },
+        { key: "instagram", title: "Instagram", icon: "fab fa-instagram", bg: "linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)" },
+        { key: "tiktok", title: "TikTok", icon: "fab fa-tiktok", bg: "#000000" },
+        { key: "youtube", title: "YouTube", icon: "fab fa-youtube", bg: "#FF0000" },
