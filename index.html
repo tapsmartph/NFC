@@ -204,24 +204,20 @@
 </div>
 
 <script>
-    // =========================================================================
-    // DITO KA MAG-E-EDIT AT MAGDADAGDAG NG CLIENTS (001, 002, 003...)
-    // Kung ayaw ng logo, gawing "" (blanko) ang value at kusa itong mawawala!
-    // =========================================================================
     const clients = {
         "001": {
-            vip: true, // Gawing false kung standard card lang (mawawala ang VIP badge)
+            vip: true,
             name: "RESTY BOY D. BACOLOD",
-            role: "FOUNDER & CEO",
-            company: "Dela Cruz Law Office",
-            photo: "l;'op[0=.jpg", // Palitan ng eksaktong filename ng picture mo
-            phone: "+639167406079",
-            email: "tapsmart.ph.nfc@gmail.com",
+            role: "Founder & CEO",
+            company: "TapSmart PH",
+            photo: "001.jpg",
+            phone: "+639171234567",
+            email: "tapsmartph@gmail.com",
             maps: "https://google.com",
             whatsapp: "https://wa.me",
             messenger: "https://m.me",
             viber: "viber://chat?number=%2B639171234567",
-            facebook: "https://www.facebook.com/share/19s8F8SZs3/",
+            facebook: "https://facebook.com",
             instagram: "https://instagram.com",
             tiktok: "https://tiktok.com",
             youtube: "https://youtube.com",
@@ -258,8 +254,8 @@
     document.getElementById("name").innerText = data.name;
     document.getElementById("role").innerText = data.role;
     document.getElementById("company").innerText = data.company;
-    document.getElementById("callBtn").href = `tel:${data.phone}`;
-    document.getElementById("smsBtn").href = `sms:${data.phone}`;
+    document.getElementById("callBtn").href = "tel:" + data.phone;
+    document.getElementById("smsBtn").href = "sms:" + data.phone;
 
     const platforms = [
         { key: "maps", title: "Office Location", icon: "fas fa-map-marker-alt", bg: "#10B981" },
@@ -270,3 +266,33 @@
         { key: "instagram", title: "Instagram", icon: "fab fa-instagram", bg: "linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)" },
         { key: "tiktok", title: "TikTok", icon: "fab fa-tiktok", bg: "#000000" },
         { key: "youtube", title: "YouTube", icon: "fab fa-youtube", bg: "#FF0000" },
+        { key: "tripadvisor", title: "TripAdvisor", icon: "fas fa-plane-departure", bg: "#34E0A1" },
+        { key: "googlereviews", title: "Google Reviews", icon: "fab fa-google", bg: "#EA4335" }
+    ];
+
+    const container = document.getElementById("socialLinks");
+    platforms.forEach(p => {
+        if (data[p.key] && data[p.key].trim() !== "") {
+            const a = document.createElement("a");
+            a.className = "logo-btn";
+            a.href = data[p.key];
+            a.target = "_blank";
+            a.title = p.title;
+            a.style.background = p.bg;
+            a.innerHTML = `<i class="${p.icon}"></i>`;
+            container.appendChild(a);
+        }
+    });
+
+    function saveContact() {
+        const vcard = "BEGIN:VCARD\nVERSION:3.0\nFN:" + data.name + "\nORG:" + data.company + "\nTITLE:" + data.role + "\nTEL;TYPE=CELL:" + data.phone + "\nEMAIL:" + data.email + "\nEND:VCARD";
+        const blob = new Blob([vcard], { type: "text/vcard" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = data.name.replace(/\s+/g, '_') + ".vcf";
+        a.click();
+    }
+</script>
+</body>
+</html>
