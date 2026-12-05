@@ -152,6 +152,11 @@
      }
 
 
+        .        @keyframes slowPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.07); }
+        }
+
         .logo-btn {
             width: 64px;
             height: 64px;
@@ -165,7 +170,9 @@
             box-shadow: 0 6px 15px rgba(0,0,0,0.6);
             transition: transform 0.25s ease, box-shadow 0.25s ease;
             border: 1px solid rgba(212, 175, 55, 0.35);
+            animation: slowPulse 3s ease-in-out infinite;
         }
+
 
         .logo-btn:hover {
             transform: translateY(-4px) scale(1.08);
