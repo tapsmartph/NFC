@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TapSmart.Ph| VIP Digital Card</title>
+    <title>TapSmart PH | VIP Digital Card</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.0/css/all.min.css">
     <style>
         :root {
@@ -25,7 +25,7 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            padding: 20px;
+            padding: 18px;
         }
 
         .card-container {
@@ -34,7 +34,7 @@
             max-width: 420px;
             background: linear-gradient(145deg, #161616, #0a0a0a);
             border-radius: 24px;
-            padding: 35px 20px 28px;
+            padding: 35px 18px 28px;
             box-shadow: 0 20px 50px rgba(0,0,0,0.9), 0 0 25px rgba(212, 175, 55, 0.25);
             text-align: center;
             animation: slideUp 0.7s ease-out;
@@ -42,7 +42,6 @@
             overflow: hidden;
         }
 
-        /* Subtle Gold Shimmer Top Accent */
         .card-container::before {
             content: "";
             position: absolute;
@@ -51,11 +50,10 @@
             background: linear-gradient(90deg, var(--gold-dark), var(--gold-light), var(--gold-main), var(--gold-dark));
         }
 
-        /* VIP BADGE SA KANANG ITAAS */
         .vip-badge {
             position: absolute;
-            top: 16px;
-            right: 16px;
+            top: 15px;
+            right: 15px;
             background: linear-gradient(135deg, var(--gold-light), var(--gold-main), var(--gold-dark));
             color: #000000;
             font-weight: 800;
@@ -80,33 +78,38 @@
             50% { transform: translateY(-6px); }
         }
 
+        @keyframes slowPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.025); }
+        }
+
         .profile-pic {
-            width: 120px;
-            height: 120px;
+            width: 115px;
+            height: 115px;
             border-radius: 50%;
             object-fit: cover;
             border: 3.5px solid var(--gold-main);
             box-shadow: 0 0 25px rgba(212, 175, 55, 0.45);
             animation: float 4s ease-in-out infinite;
-            margin-bottom: 15px;
+            margin-bottom: 14px;
         }
 
         h1 {
-            font-size: 1.55rem;
-            margin-bottom: 5px;
+            font-size: 1.45rem;
+            margin-bottom: 4px;
             background: linear-gradient(90deg, #ffffff, var(--gold-light));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        .role { color: var(--gold-main); font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; letter-spacing: 0.5px; }
-        .company { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 22px; }
+        .role { color: var(--gold-main); font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; }
+        .company { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 20px; }
 
         .primary-actions {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
         }
 
         .btn-main {
@@ -129,6 +132,7 @@
             grid-column: span 2;
             font-size: 1rem;
             box-shadow: 0 4px 15px rgba(212, 175, 55, 0.35);
+            animation: slowPulse 3s ease-in-out infinite;
         }
 
         .btn-call, .btn-sms {
@@ -137,58 +141,64 @@
             border: 1px solid rgba(212, 175, 55, 0.45);
         }
 
-        .btn-main:hover {
+        /* COLORED ICON + SIDE LABEL LIST (PERFECT FIT SA PHONE!) */
+        .social-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .social-pill {
+            display: flex;
+            align-items: center;
+            padding: 10px 14px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-shadow: 0 5px 14px rgba(0,0,0,0.45);
+            border: 1px solid rgba(255,255,255,0.18);
+            animation: slowPulse 3.5s ease-in-out infinite;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .social-pill:hover {
             transform: scale(1.03);
-            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.45);
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
         }
 
-        /* LOGO-ONLY GRID STYLE */
-        .     .social-grid {
-         display: grid;
-         grid-template-columns: repeat(3, 1fr);
-         gap: 16px;
-         justify-items: center;
-         padding: 5px 15px;
-     }
-
-
-        .        @keyframes slowPulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.07); }
-        }
-
-        .logo-btn {
-            width: 64px;
-            height: 64px;
-            border-radius: 18px;
+        .icon-box {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: rgba(0, 0, 0, 0.25);
             display: flex;
             align-items: center;
             justify-content: center;
-            text-decoration: none;
-            font-size: 1.8rem;
-            color: #ffffff;
-            box-shadow: 0 6px 15px rgba(0,0,0,0.6);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-            border: 1px solid rgba(212, 175, 55, 0.35);
-            animation: slowPulse 3s ease-in-out infinite;
+            font-size: 1.25rem;
+            margin-right: 14px;
+            flex-shrink: 0;
         }
 
+        .pill-label {
+            flex-grow: 1;
+            text-align: left;
+            letter-spacing: 0.3px;
+        }
 
-        .logo-btn:hover {
-            transform: translateY(-4px) scale(1.08);
-            box-shadow: 0 10px 22px rgba(212, 175, 55, 0.45);
+        .pill-arrow {
+            font-size: 0.85rem;
+            opacity: 0.75;
         }
 
         .footer {
-            margin-top: 28px;
+            margin-top: 26px;
             font-size: 0.75rem;
             color: var(--text-muted);
-            letter-spacing: 0.5px;
         }
 
-        .footer strong {
-            color: var(--gold-main);
-        }
+        .footer strong { color: var(--gold-main); }
     </style>
 </head>
 <body>
@@ -206,7 +216,7 @@
         <a href="#" class="btn-main btn-sms" id="smsBtn"><i class="fas fa-comment-sms"></i> Message</a>
     </div>
 
-    <div class="social-grid" id="socialLinks"></div>
+    <div class="social-list" id="socialLinks"></div>
 
     <div class="footer">Powered by <strong>TapSmart PH</strong></div>
 </div>
@@ -218,14 +228,14 @@
             name: "RESTY BOY D. BACOLOD",
             role: "Founder & CEO",
             company: "TapSmart PH",
-            photo: "l;'op[0=.jpg",
-            phone: "+639167406079",
+            photo: "001.jpg",
+            phone: "+639171234567",
             email: "tapsmartph@gmail.com",
             maps: "https://google.com",
             whatsapp: "https://wa.me",
             messenger: "https://m.me",
             viber: "viber://chat?number=%2B639171234567",
-            facebook: "https://www.facebook.com/share/19rR68AyDU/",
+            facebook: "https://facebook.com",
             instagram: "https://instagram.com",
             tiktok: "https://tiktok.com",
             youtube: "https://youtube.com",
@@ -266,41 +276,9 @@
     document.getElementById("smsBtn").href = "sms:" + data.phone;
 
     const platforms = [
-        { key: "maps", title: "Office Location", icon: "fas fa-map-marker-alt", bg: "#10B981" },
-        { key: "whatsapp", title: "WhatsApp", icon: "fab fa-whatsapp", bg: "#25D366" },
-        { key: "messenger", title: "Messenger", icon: "fab fa-facebook-messenger", bg: "#00B2FF" },
-        { key: "viber", title: "Viber", icon: "fab fa-viber", bg: "#7360f2" },
-        { key: "facebook", title: "Facebook", icon: "fab fa-facebook-f", bg: "#1877F2" },
-        { key: "instagram", title: "Instagram", icon: "fab fa-instagram", bg: "linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)" },
-        { key: "tiktok", title: "TikTok", icon: "fab fa-tiktok", bg: "#000000" },
-        { key: "youtube", title: "YouTube", icon: "fab fa-youtube", bg: "#FF0000" },
-        { key: "tripadvisor", title: "TripAdvisor", icon: "fas fa-plane-departure", bg: "#34E0A1" },
-        { key: "googlereviews", title: "Google Reviews", icon: "fab fa-google", bg: "#EA4335" }
-    ];
-
-    const container = document.getElementById("socialLinks");
-    platforms.forEach(p => {
-        if (data[p.key] && data[p.key].trim() !== "") {
-            const a = document.createElement("a");
-            a.className = "logo-btn";
-            a.href = data[p.key];
-            a.target = "_blank";
-            a.title = p.title;
-            a.style.background = p.bg;
-            a.innerHTML = `<i class="${p.icon}"></i>`;
-            container.appendChild(a);
-        }
-    });
-
-    function saveContact() {
-        const vcard = "BEGIN:VCARD\nVERSION:3.0\nFN:" + data.name + "\nORG:" + data.company + "\nTITLE:" + data.role + "\nTEL;TYPE=CELL:" + data.phone + "\nEMAIL:" + data.email + "\nEND:VCARD";
-        const blob = new Blob([vcard], { type: "text/vcard" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = data.name.replace(/\s+/g, '_') + ".vcf";
-        a.click();
-    }
-</script>
-</body>
-</html>
+        { key: "maps", label: "Google Maps", icon: "fas fa-map-marker-alt", bg: "linear-gradient(135deg, #059669, #10B981)" },
+        { key: "whatsapp", label: "WhatsApp", icon: "fab fa-whatsapp", bg: "linear-gradient(135deg, #16a34a, #25D366)" },
+        { key: "messenger", label: "Messenger", icon: "fab fa-facebook-messenger", bg: "linear-gradient(135deg, #0284c7, #00B2FF)" },
+        { key: "viber", label: "Viber", icon: "fab fa-viber", bg: "linear-gradient(135deg, #5b21b6, #7360f2)" },
+        { key: "facebook", label: "Facebook", icon: "fab fa-facebook-f", bg: "linear-gradient(135deg, #1d4ed8, #1877F2)" },
+        { key: "instagram", label: "Instagram", icon: "fab fa-instagram", bg: "linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)" },
