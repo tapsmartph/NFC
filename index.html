@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TapSmart PH | VIP Digital Card</title>
+    <title>TapSmart.Ph | VIP Digital Card</title>
     <link rel="stylesheet" href="https://jsdelivr.net">
     <style>
         :root {
@@ -275,10 +275,41 @@
     document.getElementById("callBtn").href = "tel:" + data.phone;
     document.getElementById("smsBtn").href = "sms:" + data.phone;
 
-    const platforms = [
+        const platforms = [
         { key: "maps", label: "Google Maps", icon: "fas fa-map-marker-alt", bg: "linear-gradient(135deg, #059669, #10B981)" },
         { key: "whatsapp", label: "WhatsApp", icon: "fab fa-whatsapp", bg: "linear-gradient(135deg, #16a34a, #25D366)" },
         { key: "messenger", label: "Messenger", icon: "fab fa-facebook-messenger", bg: "linear-gradient(135deg, #0284c7, #00B2FF)" },
         { key: "viber", label: "Viber", icon: "fab fa-viber", bg: "linear-gradient(135deg, #5b21b6, #7360f2)" },
         { key: "facebook", label: "Facebook", icon: "fab fa-facebook-f", bg: "linear-gradient(135deg, #1d4ed8, #1877F2)" },
         { key: "instagram", label: "Instagram", icon: "fab fa-instagram", bg: "linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)" },
+        { key: "tiktok", label: "TikTok", icon: "fab fa-tiktok", bg: "linear-gradient(135deg, #111111, #27272a)" },
+        { key: "youtube", label: "YouTube", icon: "fab fa-youtube", bg: "linear-gradient(135deg, #b91c1c, #FF0000)" },
+        { key: "tripadvisor", label: "TripAdvisor", icon: "fas fa-plane-departure", bg: "linear-gradient(135deg, #0d9488, #34E0A1)" },
+        { key: "googlereviews", label: "Google Reviews", icon: "fab fa-google", bg: "linear-gradient(135deg, #dc2626, #EA4335)" }
+    ];
+
+    const container = document.getElementById("socialLinks");
+    platforms.forEach(p => {
+        if (data[p.key] && data[p.key].trim() !== "") {
+            const a = document.createElement("a");
+            a.className = "social-pill";
+            a.href = data[p.key];
+            a.target = "_blank";
+            a.style.background = p.bg;
+            a.innerHTML = `<div class="icon-box"><i class="${p.icon}"></i></div><span class="pill-label">${p.label}</span><i class="fas fa-chevron-right pill-arrow"></i>`;
+            container.appendChild(a);
+        }
+    });
+
+    function saveContact() {
+        const vcard = "BEGIN:VCARD\nVERSION:3.0\nFN:" + data.name + "\nORG:" + data.company + "\nTITLE:" + data.role + "\nTEL;TYPE=CELL:" + data.phone + "\nEMAIL:" + data.email + "\nEND:VCARD";
+        const blob = new Blob([vcard], { type: "text/vcard" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = data.name.replace(/\s+/g, '_') + ".vcf";
+        a.click();
+    }
+</script>
+</body>
+</html>
