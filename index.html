@@ -227,6 +227,54 @@
         }
 
         .footer strong { color: var(--gold-main); }
+                /* POP-UP MODAL PARA SA 2 PHONE NUMBERS */
+        .phone-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .phone-modal-box {
+            background: #161616;
+            border: 1.5px solid var(--gold-main);
+            border-radius: 20px;
+            padding: 22px 18px;
+            width: 100%;
+            max-width: 340px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.9);
+        }
+        .phone-modal-title {
+            color: var(--gold-light);
+            font-weight: bold;
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+        }
+        .phone-choice-btn {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 10px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold-main));
+            color: #050505;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+        .phone-close-btn {
+            background: transparent;
+            border: 1px solid #555;
+            color: #aaa;
+            padding: 8px 20px;
+            border-radius: 10px;
+            margin-top: 5px;
+            cursor: pointer;
+        }
     </style>
 </head>
 <body>
@@ -238,15 +286,23 @@
     <div class="role" id="role"></div>
     <div class="company" id="company"></div>
 
-    <div class="primary-actions">
+        <div class="primary-actions">
         <button class="btn-main btn-save" onclick="saveContact()"><i class="fas fa-user-plus"></i> Save Contact</button>
-        <a href="#" class="btn-main btn-call" id="callBtn"><i class="fas fa-phone"></i> Call</a>
-        <a href="#" class="btn-main btn-sms" id="smsBtn"><i class="fas fa-comment-sms"></i> Message</a>
+        <button class="btn-main btn-call" onclick="openPhonePicker('tel')"><i class="fas fa-phone"></i> Call</button>
+        <button class="btn-main btn-sms" onclick="openPhonePicker('sms')"><i class="fas fa-comment-sms"></i> Message</button>
     </div>
 
     <div class="social-list" id="socialLinks"></div>
 
     <div class="footer">Powered by <strong>TapSmart PH</strong></div>
+</div>
+
+<div class="phone-modal" id="phoneModal" onclick="if(event.target===this) closePhonePicker()">
+    <div class="phone-modal-box">
+        <div class="phone-modal-title" id="modalTitle">Pumili ng Numero</div>
+        <div id="modalChoices"></div>
+        <button class="phone-close-btn" onclick="closePhonePicker()">Cancel</button>
+    </div>
 </div>
 
 <script>
@@ -258,6 +314,7 @@
             company: "TapSmart PH",
             photo: "l;'op[0=.jpg",
             phone: "+639167406079",
+            phone2: "+639187654321",
             email: "tapsmart.ph.nfc@gmail.com",
             maps: "https://google.com",
             whatsapp: "https://wa.me",
@@ -335,22 +392,41 @@
         { key: "tripadvisor", label: "TripAdvisor", icon: "fas fa-plane-departure", bg: "linear-gradient(135deg, #0d9488, #34E0A1)" },
         { key: "googlereviews", label: "Google Reviews", icon: "fab fa-google", bg: "linear-gradient(135deg, #dc2626, #EA4335)" }
     ];
-
-    const container = document.getElementById("socialLinks");
-    platforms.forEach(p => {
-        if (data[p.key] && data[p.key].trim() !== "") {
-            const a = document.createElement("a");
-            a.className = "social-pill";
-            a.href = data[p.key];
-            a.target = "_blank";
-            a.style.background = p.bg;
-            a.innerHTML = `<div class="icon-box"><i class="${p.icon}"></i></div><span class="pill-label">${p.label}</span><i class="fas fa-chevron-right pill-arrow"></i>`;
-            container.appendChild(a);
+    function openPhonePicker(action) {
+        if (!data.phone2 || data.phone2.trim() === "") {
+            window.location.href = action + ":" + data.phone;
+            return;
         }
-    });
+        document.getElementById("modalTitle").innerText = action === "tel" ? "Pumili ng Tatawagan" : "Pumili ng Ite-text";
+        document.getElementById("modalChoices").innerHTML = `
+            <a href="${action}:${data.phone}" class="phone-choice-btn"><i class="fas fa-phone"></i> Number 1: ${data.phone}</a>
+            <a href="${action}:${data.phone2}" class="phone-choice-btn"><i class="fas fa-phone"></i> Number 2: ${data.phone2}</a>
+        `;
+        document.getElementById("phoneModal").style.display = "flex";
+    }
 
-    function saveContact() {
-        const vcard = "BEGIN:VCARD\nVERSION:3.0\nFN:" + data.name + "\nORG:" + data.company + "\nTITLE:" + data.role + "\nTEL;TYPE=CELL:" + data.phone + "\nEMAIL:" + data.email + "\nEND:VCARD";
+    function closePhonePicker() {
+        document.getElementById("phoneModal").style.display = "none";
+    }
+
+    async function saveContact() {
+        let photoLine = "";
+        try {
+            const img = document.getElementById("pic");
+            const canvas = document.createElement("canvas");
+            const size = 200;
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, size, size);
+            const base64 = canvas.toDataURL("image/jpeg", 0.8).split(",")[1];
+            if (base64) {
+                photoLine = "PHOTO;ENCODING=b;TYPE=JPEG:" + base64 + "\n";
+            }
+        } catch (e) {}
+
+        const tel2Line = (data.phone2 && data.phone2.trim() !== "") ? "TEL;TYPE=WORK,VOICE:" + data.phone2 + "\n" : "";
+        const vcard = "BEGIN:VCARD\nVERSION:3.0\nFN:" + data.name + "\nORG:" + data.company + "\nTITLE:" + data.role + "\nTEL;TYPE=CELL:" + data.phone + "\n" + tel2Line + "EMAIL:" + data.email + "\n" + photoLine + "END:VCARD";
         const blob = new Blob([vcard], { type: "text/vcard" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
