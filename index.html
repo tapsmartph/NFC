@@ -403,15 +403,15 @@
             container.appendChild(a);
         }
     });
-    function openPhonePicker(action) {
+        function openPhonePicker(action) {
         if (!data.phone2 || data.phone2.trim() === "") {
             window.location.href = action + ":" + data.phone;
             return;
         }
-        document.getElementById("modalTitle").innerText = action === "tel" ? "Pumili ng Tatawagan" : "Pumili ng Ite-text";
+        document.getElementById("modalTitle").innerText = action === "tel" ? "Select a number to call" : "Select a number to message";
         document.getElementById("modalChoices").innerHTML = `
-            <a href="${action}:${data.phone}" class="phone-choice-btn"><i class="fas fa-phone"></i> Number 1: ${data.phone}</a>
-            <a href="${action}:${data.phone2}" class="phone-choice-btn"><i class="fas fa-phone"></i> Number 2: ${data.phone2}</a>
+            <a href="${action}:${data.phone}" class="phone-choice-btn"><i class="fas fa-phone"></i> Line 1: ${data.phone}</a>
+            <a href="${action}:${data.phone2}" class="phone-choice-btn"><i class="fas fa-phone"></i> Line 2: ${data.phone2}</a>
         `;
         document.getElementById("phoneModal").style.display = "flex";
     }
