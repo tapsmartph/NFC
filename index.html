@@ -391,7 +391,20 @@
         { key: "youtube", label: "YouTube", icon: "fab fa-youtube", bg: "linear-gradient(135deg, #b91c1c, #FF0000)" },
         { key: "tripadvisor", label: "TripAdvisor", icon: "fas fa-plane-departure", bg: "linear-gradient(135deg, #0d9488, #34E0A1)" },
         { key: "googlereviews", label: "Google Reviews", icon: "fab fa-google", bg: "linear-gradient(135deg, #dc2626, #EA4335)" }
-    ];
+            
+        const container = document.getElementById("socialLinks");
+    platforms.forEach(p => {
+        if (data[p.key] && data[p.key].trim() !== "") {
+            const a = document.createElement("a");
+            a.className = "social-pill";
+            a.href = data[p.key];
+            a.target = "_blank";
+            a.style.background = p.bg;
+            a.innerHTML = `<div class="icon-box"><i class="${p.icon}"></i></div><span class="pill-label">${p.label}</span><i class="fas fa-chevron-right pill-arrow"></i>`;
+            container.appendChild(a);
+        }
+    });
+        ];
     function openPhonePicker(action) {
         if (!data.phone2 || data.phone2.trim() === "") {
             window.location.href = action + ":" + data.phone;
